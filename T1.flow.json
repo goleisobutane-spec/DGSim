@@ -1,0 +1,106 @@
+{
+  "components": [
+    {
+      "type": "Volume",
+      "name": "Volume_1",
+      "x": 354.0,
+      "y": 207.0,
+      "config": {
+        "volume": 20.0
+      }
+    },
+    {
+      "type": "BoundaryCondition",
+      "name": "BoundaryCondition_1",
+      "x": 58.0,
+      "y": 207.0,
+      "config": {
+        "pressure": 60.0,
+        "temperature": 25.0,
+        "composition": {
+          "components": [
+            "Methane",
+            "Propane",
+            "Ethane"
+          ],
+          "mole_fractions": [
+            0.2273,
+            0.4545,
+            0.3182
+          ]
+        }
+      }
+    },
+    {
+      "type": "Orifice",
+      "name": "Orifice_1",
+      "x": 641.0,
+      "y": 206.0,
+      "config": {
+        "diameter": 5.0,
+        "Cd": 0.62
+      }
+    },
+    {
+      "type": "Volume",
+      "name": "Volume_2",
+      "x": 920.0,
+      "y": 205.0,
+      "config": {
+        "volume": 5000.0
+      }
+    },
+    {
+      "type": "BoundaryCondition",
+      "name": "BoundaryCondition_2",
+      "x": 1211.0,
+      "y": 205.0,
+      "config": {
+        "pressure": 30.0,
+        "temperature": 40.0,
+        "composition": {
+          "components": [
+            "Methane",
+            "Propane",
+            "Ethane"
+          ],
+          "mole_fractions": [
+            0.2273,
+            0.4545,
+            0.3182
+          ]
+        }
+      }
+    }
+  ],
+  "streams": [
+    {
+      "name": "Stream-1",
+      "from": "BoundaryCondition_1",
+      "to": "Volume_1",
+      "from_type": "BoundaryCondition",
+      "to_type": "Volume"
+    },
+    {
+      "name": "Stream-2",
+      "from": "Volume_1",
+      "to": "Orifice_1",
+      "from_type": "Volume",
+      "to_type": "Orifice"
+    },
+    {
+      "name": "Stream-3",
+      "from": "Orifice_1",
+      "to": "Volume_2",
+      "from_type": "Orifice",
+      "to_type": "Volume"
+    },
+    {
+      "name": "Stream-4",
+      "from": "Volume_2",
+      "to": "BoundaryCondition_2",
+      "from_type": "Volume",
+      "to_type": "BoundaryCondition"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "components": [
+    {
+      "type": "BoundaryCondition",
+      "name": "BoundaryCondition_1",
+      "x": 133.0,
+      "y": 189.0,
+      "config": {
+        "pressure": 20.0,
+        "temperature": 40.0,
+        "composition": {
+          "components": [
+            "Methane",
+            "Ethane"
+          ],
+          "mole_fractions": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "type": "Volume",
+      "name": "Volume_1",
+      "x": 339.0,
+      "y": 196.0,
+      "config": {
+        "volume": 0.005,
+        "components": [
+          "Nitrogen",
+          "Oxygen"
+        ],
+        "mole_fractions": [
+          0.79,
+          0.21
+        ]
+      }
+    },
+    {
+      "type": "Orifice",
+      "name": "Orifice_1",
+      "x": 586.0,
+      "y": 194.0,
+      "config": {
+        "diameter": 5.0,
+        "discharge_coeff": 0.62
+      }
+    },
+    {
+      "type": "BoundaryCondition",
+      "name": "BoundaryCondition_2",
+      "x": 954.0,
+      "y": 186.0,
+      "config": {
+        "pressure": 18.0,
+        "temperature": 40.0,
+        "composition": {
+          "components": [
+            "Methane",
+            "Ethane"
+          ],
+          "mole_fractions": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "type": "Volume",
+      "name": "Volume_2",
+      "x": 769.0,
+      "y": 187.0,
+      "config": {
+        "volume": 50.0
+      }
+    }
+  ],
+  "streams": [
+    {
+      "name": "Stream-1",
+      "from": "BoundaryCondition_1",
+      "to": "Volume_1",
+      "from_type": "BoundaryCondition",
+      "to_type": "Volume"
+    },
+    {
+      "name": "Stream-2",
+      "from": "Volume_1",
+      "to": "Orifice_1",
+      "from_type": "Volume",
+      "to_type": "Orifice"
+    },
+    {
+      "name": "Stream-3",
+      "from": "Orifice_1",
+      "to": "Volume_2",
+      "from_type": "Orifice",
+      "to_type": "Volume"
+    },
+    {
+      "name": "Stream-4",
+      "from": "Volume_2",
+      "to": "BoundaryCondition_2",
+      "from_type": "Volume",
+      "to_type": "BoundaryCondition"
+    }
+  ]
+}
